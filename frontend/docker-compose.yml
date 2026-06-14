@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  frontend:
+    image: nginx:latest
+    container_name: acme-frontend
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./html:/usr/share/nginx/html
+
