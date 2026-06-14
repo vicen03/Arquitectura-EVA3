@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  database:
+    image: postgres:15
+    container_name: acme-db
+    restart: always
+    environment:
+      POSTGRES_DB: acme_erp_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: AcmeSecurePass2026!
+    ports:
+      - "5432:5432"
+    volumes:
+      - acme-db-data:/var/lib/postgresql/data
+
+volumes:
+  acme-db-data:
+    external: true
